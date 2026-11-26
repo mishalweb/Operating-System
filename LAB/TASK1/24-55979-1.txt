@@ -1,0 +1,66 @@
+Mishal, 24-55979-1
+1. Write the shell command(s) to create a directory named lab1dir, then create an empty file named info.txt inside it. Then move into lab1dir and display the current working directory.
+mkdir lab1dir 
+cd lab1dir 
+touch info.txt 
+cd lab1dir 
+pwd
+2. Write a shell command to list all files, including hidden ones, in the current directory.
+ls -a
+3. Write shell commands to display the kernel version and the architecture of your machine.
+uname -r 
+uname -m
+4. Write a shell command to display the current date and time in the following format: DD.MM.YY - HH:MM:SS
+date +"%d.%m.%y - %H:%M:%S"
+5. Using the cat command, create a file named notes.txt with the text “unix is fun”, then write a command to display its contents.
+cat > notes.txt 
+unix is fun 
+Ctrl + D
+cat notes.txt
+6. Write a shell command to append the contents of notes.txt to backup.txt. Then write a command to copy backup.txt into the directory dir1 with the new name backup2.txt.
+cat notes.txt >> backup.txt
+cp backup.txt dir1/backup2.txt7. Write shell commands to display the login user details and your login id.
+id 
+whoami
+8. Write a shell command to display the calendar for the previous, current and next month.
+cal -3
+9. Write a single command to create three directories x1, x2 and x3. Then write a command to rename x1 to y1.
+mkdir x1 x2 x3
+mv x1 y1
+10. Write a shell command to concatenate part1.txt and part2.txt into a new file full.txt. Then write a command to delete part1.txt and part2.txt
+cat part1.txt part2.txt > full.txt
+rm part1.txt part2.txt
+11. Write shell commands to display (a) only the month name and (b) the current time in AM/PM format.
+date +"%B"
+date +"%r"
+12. Write the steps to calculate 25*4+10 using the bc command.
+bc
+25*4+10
+110
+Ctrl+D
+13. You are currently inside /home/student. Using relative paths only, write commands to (a) move into /home/student/os, (b) move back to the parent directory, and (c) return to your home directory.
+cd os
+cd ..
+cd
+14. Using the cat command, create a file file2.txt inside the existing directory dir2 with the text “this is lab two”. Then write a command to move this file into the directory dir3.
+cat > dir2/file2.txt
+this is lab two
+Ctrl+D
+mv dir2/file2.txt dir3/
+15. Write shell commands to display the machine name on the network and the version number of the OS.
+hostname
+cat /etc/os-release
+16. Write a shell command to display the current time in the following format: HH:MM.
+date +"%H:%M"
+17. Write shell commands to remove the empty directory old_dir, and to remove the directory temp together with everything inside it.
+rmdir old_dir
+rm -r temp
+18. Write shell commands to display all the commands you have used in the current terminal session, and then clear the screen.
+history
+clear
+19. Write shell commands to display the user you are currently logged in as and the system uptime.
+whoami
+uptime
+20. Write shell commands to display (a) the calendar of February starting from Monday and (b) the day of the month today.
+cal -m 2 2026
+date +"%d"

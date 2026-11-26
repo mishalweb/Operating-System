@@ -1,0 +1,76 @@
+Mishal, 24-55979-1
+1. List all files and directories of the current directory in long format, including hidden ones, and display only the first 5 entries.
+ls -la | head -5
+2. Write a shell command to set the permissions of marks.txt so that the owner has read and write permission; the group has read permission only; and others have no permission.
+touch marks.txt
+chmod 640 marks.txt
+3. Write a shell command to concatenate the files a.txt and b.txt, sort the combined content removing duplicate lines, and save the result in a file named merged.txt.
+touch a.txt b.txt
+touch merged.txt
+cat a.txt b.txt | sort -u > merged.txt
+4. Write a shell command to display all lines containing the word “error” (case-insensitive) from log.txt and count how many such lines there are.
+touch log.txt
+grep -i "error" log.txt
+grep -ic "error" log.txt
+5. Write shell commands to display the login user details and then your login id.
+id
+whoami
+6. Write shell commands to create a directory named project, create two empty files f1.txt and f2.txt inside it, and then list the contents of project.
+mkdir project
+cd project
+touch f1.txt f2.txt
+ls
+
+7. Write a shell command to display the contents of data.txt with line numbers incremented by 5, and show only the first 6 lines of the output.
+touch data.txt
+cat -n data.txt | awk '{print $1*5,$2}' | head -6
+8. Write a shell command to display all lines of students.txt that do not contain the word “absent”, sort them alphabetically, and save the result in a file named present.txt.
+touch students.txt
+grep -iv "absent" students.txt | sort > present.txt
+9. Write a shell command to display the contents of report.txt and also print the number of lines containing the word “OS”.
+touch report.txt
+cat report.txt
+grep -c "OS" report.txt
+10.  Write a single shell command to modify the permissions of run.sh so that execute permission is added to the user, write permission is removed from the group, and all permissions are removed from others.
+touch run.sh
+chmod u+x,g-w,o= run.sh
+11.  Write a shell command to display the current date and time in the format DD-MM-YY HH:MM and save it in a file named datelog.txt.
+date "+%d-%m-%y %H:%M" > datelog.txt
+cat datelog.txt
+12. Write a shell command to display the kernel version of the system and then the architecture of the machine.
+uname -r
+uname -m
+
+
+13. The file emp.csv contains comma-separated data. Write a shell command to extract the 2nd field of every line and display it in reverse sorted order.
+touch emp.csv
+echo "1,Rahim,YO" >> emp.csv
+echo "2,Karim,PAO PAO" >> emp.csv
+cut -d',' -f2 emp.csv | sort -r
+14. Write a shell command to copy notes.txt into the directory backup with the new name notes_old.txt, and then display the contents of the copied file.
+touch notes.txt
+mkdir backup
+cd backup
+touch notes_old.txt
+cd ..
+cp notes.txt backup/notes_old.txt
+cat backup/notes_old.txt
+15. Write a shell command to append the contents of x.txt to y.txt and then display the number of lines in y.txt.
+touch x.txt y.txt
+cat x.txt >> y.txt
+wc -l y.txt 
+16. Write a shell command to display only the matched word “unix” (ignoring case) from sample.txt and count how many times it appears.
+touch sample.txt
+grep -oi "unix" sample.txt
+grep -oic "unix" sample.txt
+17. Write a shell command to display the last 5 commands from your command history.
+history | tail -5
+18.  Write a shell command to list the contents of the current directory in reverse alphabetical order, keep only the names containing “txt”, and save them in a file named txtfiles.list.
+ls -r | grep "txt" > txtfiles.list
+19. Write a shell command to merge names.txt and marks.txt side by side using a comma as the delimiter, and display the merged lines in sorted order.
+touch names.txt
+paste -d',' names.txt marks.txt | sort
+20. Write a shell command to rename the file old.txt to new.txt, then remove the empty directory tmp, and then display the current working directory.
+mv old.txt new.txt 
+rmdir tmp
+pwd
