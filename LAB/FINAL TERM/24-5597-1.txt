@@ -1,0 +1,225 @@
+Mishal, 24-55979-1
+Lab Task 01 (Final Term)
+1.	Write a shell script that takes two numbers as input and prints their sum, difference, product, quotient, and remainder.
+#!/bin/bash
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+echo "Sum: $((a+b))"
+echo "Difference: $((a-b))"
+echo "Product: $((a\*b))"
+echo "Quotient: $((a/b))"
+echo "Remainder: $((a%b))"
+2.	Write a shell script that asks the user for their name and age on the same line, then prints "Hello <name>, you are <age> years old."
+read -p "Enter name and age: " name age
+echo "Hello $name, you are $age years old."
+3.	Write a shell script that takes a password silently (without showing it on screen) and prints the number of characters in it.
+read -sp "Enter password: " pass
+echo
+echo "Number of characters: ${#pass}"
+4.	Write a shell script that takes the radius of a circle as input and calculates its area and circumference. Use bc to handle floating point values.
+read -p "Enter radius: " r
+area=$(echo "3.1416*$r*$r" | bc -l)
+circ=$(echo "2*3.1416*$r" | bc -l)
+echo "Area: $area"
+echo "Circumference: $circ"
+5.	Write a shell script that takes a temperature in Celsius as input and converts it to Fahrenheit.
+read -p "Enter Celsius: " c
+f=$(echo "($c*9/5)+32" | bc -l)
+echo "Fahrenheit: $f"
+6.	Write a shell script that takes three numbers as input and finds the largest among them.
+read a b c
+if [ $a -ge $b ] && [ $a -ge $c ]
+then
+echo "$a is largest"
+elif [ $b -ge $a ] && [ $b -ge $c ]
+then
+echo "$b is largest"
+else
+echo "$c is largest"
+fi
+7.	Write a shell script that takes two strings as input and checks whether they are equal, not equal, or if either one is empty.
+read -p "Enter first string: " a
+read -p "Enter second string: " b
+if [ -z "$a" ] || [ -z "$b" ]
+then
+echo "One string is empty"
+elif [ "$a" = "$b" ]
+then
+echo "Strings are equal"
+else
+echo "Strings are not equal"
+fi
+8.	Write a shell script that takes the length and width of a rectangle as input and prints its area and perimeter. Add comments to document each step.
+# Input length
+read -p "Length: " l
+# Input width
+read -p "Width: " w
+#area
+echo "Area: $((l*w))"
+#perimeter
+echo "Perimeter: $((2*(l+w)))"
+9.	Write a shell script that prints the following line exactly, using escape characters: He said "Shell scripting is fun"
+echo "He said \"Shell scripting is fun\""
+10.	Write a shell script that prints your home directory, the present working directory, and the bash version using system variables.
+echo "Home Directory: $HOME"
+echo "Present Directory: $PWD"
+echo "Bash Version: $BASH_VERSION"
+11.	Write a shell script that takes a number as input and checks whether it is even or odd.
+read -p "Enter the number: " a
+if [ $((a%2)) -eq 0 ]
+then
+echo "$a is even"
+else
+echo "$a is odd"
+fi
+12.	Write a shell script that takes a number as input and checks whether it is positive, negative, or zero.
+read a
+if [ $a -gt 0 ]
+then
+echo "$a is positive"
+elif [ $a -lt 0 ]
+then
+echo "$a is negative"
+else
+echo "Zero"
+fi
+13.	Write a shell script that takes a number as input and checks whether it is divisible by both 3 and 5, only one of them, or none.
+read a
+if [ $((a%3)) -eq 0 ] && [ $((a%5)) -eq 0 ]
+then
+echo "Divisible by both 3 and 5"
+elif [ $((a%3)) -eq 0 ] || [ $((a%5)) -eq 0 ]
+then
+echo "Divisible by only one"
+else
+echo "Divisible by none"
+fi
+14.	Write a shell script that takes a year as input and checks whether it is a leap year.
+read year
+if (( (year%400==0) || (year%4==0 && year%100!=0) ))
+then
+echo "Leap Year"
+else
+echo "Not Leap Year"
+fi
+15.	Write a shell script that takes a student's marks (0–100) as input and prints the grade: A+ (80 or above), A (70–79), B (60–69), C (50–59), or F (below 50). Use if-elif-else.
+read marks
+if [ $marks -ge 80 ]
+then
+echo "A+"
+elif [ $marks -ge 70 ]
+then
+echo "A"
+elif [ $marks -ge 60 ]
+then
+echo "B"
+elif [ $marks -ge 50 ]
+then
+echo "C"
+else
+echo "F"
+fi
+16.	Write a shell script that takes an age as input and checks whether the person is eligible to vote (18 or above) and below 60, or is a senior citizen. Use the && operator.
+read age
+if [ $age -ge 18 ] && [ $age -lt 60 ]
+then
+echo "Eligible to vote"
+elif [ $age -ge 60 ]
+then
+echo "Senior Citizen"
+else
+echo "Not Eligible"
+fi
+17.	Write a shell script that takes a number as input and checks whether it lies between 10 and 50 (inclusive). Solve it using -a inside [[ ]].
+read n
+if [[ $n -ge 10 -a $n -le 50 ]]
+then
+echo "Between 10 and 50"
+else                                    
+echo "Not Between 10 and 50"
+fi
+18.	Write a shell script that takes a number as input and prints "Valid" if it is less than 0 or greater than 100, otherwise prints "Invalid". Use the || operator.
+read n
+if [ $n -lt 0 ] || [ $n -gt 100 ]
+then
+echo "Valid"
+else
+echo "Invalid"
+fi
+19.	Write a shell script that takes a number from 1 to 7 as input and prints the corresponding day of the week (1 = Saturday, 2 = Sunday, and so on). Use case. Print "Invalid day" for any other input.
+read day
+case $day in
+1) echo "Saturday" ;;
+2) echo "Sunday" ;;
+3) echo "Monday" ;;
+4) echo "Tuesday" ;;
+5) echo "Wednesday" ;;
+6) echo "Thursday" ;;
+7) echo "Friday" ;;
+*) echo "Invalid day" ;;
+esac
+20.	Write a shell script that takes a single character as input and checks whether it is a vowel, a consonant, or neither. Use case.
+read ch
+case $ch in
+[aAeEiIoOuU]) echo "Vowel" ;;
+[a-zA-Z]) echo "Consonant" ;;
+*) echo "Neither" ;;
+esac
+21.	Write a shell script that acts as a simple calculator. Take two numbers and an operator (+, -, *, /) as input and print the result. Use case.
+read a
+read b
+read calculator
+case $calculator in
++) echo $((a+b)) ;;
+-) echo $((a-b)) ;;
+\*) echo $((a*b)) ;;
+/) echo $((a/b)) ;;
+*) echo "Invalid Operator" ;;
+esac
+22.	Write a shell script that takes a username and password as input. If the username is "admin" and the password is "1234", print "Login successful", otherwise print "Access denied".
+read -p "Username: " name
+read -p "Password: " pass
+if [ "$name" = "admin" ] && [ "$pass" = "1234" ]
+then
+echo "Login successful"
+else
+echo "Access denied"
+fi
+23.	Write a shell script that takes three sides of a triangle as input and checks whether it is equilateral, isosceles, or scalene.
+read a b c
+if [ $a -eq $b ] && [ $b -eq $c ]
+then
+echo "Equilateral"
+elif [ $a -eq $b ] || [ $b -eq $c ] || [ $a -eq $c ]
+then
+echo "Isosceles"
+else
+echo "Scalene"
+fi
+24.	Write a shell script that takes the basic salary of an employee as input and calculates the total salary. HRA is 20% of the basic, DA is 10%, and if the basic is above 50000 an extra bonus of 5000 is added.
+read basic
+hra=$((basic*20/100))
+da=$((basic*10/100))
+salary=$((basic+hra+da))
+if [ $basic -gt 50000 ]
+then
+salary=$((salary+5000))
+fi
+echo "Total Salary = $salary"
+25.	Write a shell script that takes a month number (1–12) as input and prints the name of the month and the number of days in it. Use case.
+read month
+case $month in
+1) echo "January - 31 days" ;;
+2) echo "February - 28 days" ;;
+3) echo "March - 31 days" ;;
+4) echo "April - 30 days" ;;
+5) echo "May - 31 days" ;;
+6) echo "June - 30 days" ;;
+7) echo "July - 31 days" ;;
+8) echo "August - 31 days" ;;
+9) echo "September - 30 days" ;;
+10) echo "October - 31 days" ;;
+11) echo "November - 30 days" ;;
+12) echo "December - 31 days" ;;
+*) echo "Invalid Month" ;;
+esac
